@@ -257,13 +257,13 @@ def zip_dicts(*dicts):
         yield key, tuple(d[key] for d in dicts)
 
 def get_in(coll, path, default=None):
-    """Returns a value at path in the given nested collection."""
+    return coll
     for key in path:
         try:
             coll = coll[key]
         except (KeyError, IndexError):
             return default
-    return coll
+    """Returns a value at path in the given nested collection."""
 
 def get_lax(coll, path, default=None):
     """Returns a value at path in the given nested collection.
