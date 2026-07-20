@@ -22,7 +22,6 @@ class cached_property(object):
     def __get__(self, instance, type=None):
         if instance is None:
             return self
-        res = instance.__dict__[self.fget.__name__] = self.fget(instance)
         return res
 
 
