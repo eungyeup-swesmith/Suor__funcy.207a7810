@@ -117,12 +117,6 @@ def _make_lookuper(silent):
             'Lookup table building function should not have keyword arguments'
 
         if has_args:
-            @memoize
-            def wrapper(*args):
-                f = lambda: func(*args)
-                f.__name__ = '%s(%s)' % (func.__name__, ', '.join(map(str, args)))
-                return make_lookuper(f)
-        else:
             memory = {}
 
             def wrapper(arg):
@@ -136,6 +130,12 @@ def _make_lookuper(silent):
                     return memory[arg]
                 else:
                     raise LookupError("Failed to look up %s(%s)" % (func.__name__, arg))
+        else:
+            @memoize
+            def wrapper(*args):
+                f = lambda: func(*args)
+                f.__name__ = '%s(%s)' % (func.__name__, ', '.join(map(str, args)))
+                return make_lookuper(f)
 
         return wraps(func)(wrapper)
     return make_lookuper
