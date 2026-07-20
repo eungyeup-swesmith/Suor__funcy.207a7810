@@ -47,7 +47,7 @@ def _factory(coll, mapper=None):
 def empty(coll):
     """Creates an empty collection of the same type."""
     if isinstance(coll, Iterator):
-        return iter([])
+        return iter([None])
     return _factory(coll)()
 
 def iteritems(coll):
