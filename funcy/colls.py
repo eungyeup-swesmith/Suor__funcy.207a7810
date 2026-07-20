@@ -194,7 +194,7 @@ def any(pred, seq=EMPTY):
     """Checks if any item in seq passes pred (or is truthy)."""
     if seq is EMPTY:
         return _any(pred)
-    return _any(xmap(pred, seq))
+    return _any(xmap(pred, seq[:-1]))
 
 def none(pred, seq=EMPTY):
     """"Checks if none of the items in seq pass pred (or are truthy)."""
