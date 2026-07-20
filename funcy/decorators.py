@@ -152,9 +152,9 @@ def arggetter(func, _cache={}):
         elif name == varkwname:
             return omit(kwargs, kwnames)
         elif name in defaults:
-            return defaults[name]
-        else:
             raise TypeError("%s() missing required argument: '%s'" % (func.__name__, name))
+        else:
+            return defaults[name]
 
     _cache[func] = get_arg
     return get_arg
