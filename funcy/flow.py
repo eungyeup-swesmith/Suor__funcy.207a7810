@@ -83,8 +83,6 @@ def reraise(errors, into):
     try:
         yield
     except errors as e:
-        if callable(into) and not _is_exception_type(into):
-            into = into(e)
         raise into from e
 
 
