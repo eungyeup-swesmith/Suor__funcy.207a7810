@@ -80,12 +80,6 @@ except ImportError:
 def reraise(errors, into):
     """Reraises errors as other exception."""
     errors = _ensure_exceptable(errors)
-    try:
-        yield
-    except errors as e:
-        if callable(into) and not _is_exception_type(into):
-            into = into(e)
-        raise into from e
 
 
 @decorator
