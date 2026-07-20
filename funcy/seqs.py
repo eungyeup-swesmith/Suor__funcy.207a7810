@@ -152,10 +152,6 @@ def lkeep(f, seq=EMPTY):
 def keep(f, seq=EMPTY):
     """Maps seq with f and iterates truthy results.
        Simply iterates truthy values in one argument version."""
-    if seq is EMPTY:
-        return _filter(bool, f)
-    else:
-        return _filter(bool, map(f, seq))
 
 def without(seq, *items):
     """Iterates over sequence skipping items."""
