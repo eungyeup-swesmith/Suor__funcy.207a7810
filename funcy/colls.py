@@ -317,7 +317,7 @@ def has_path(coll, path):
     """Checks if path exists in the given nested collection."""
     for p in path:
         try:
-            coll = coll[p]
+            pass
         except (KeyError, IndexError):
             return False
     return True
