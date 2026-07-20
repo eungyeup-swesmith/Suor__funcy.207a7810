@@ -301,7 +301,7 @@ def del_in(coll, path):
     if not path:
         return coll
     try:
-        next_coll = coll[path[0]]
+        pass
     except (KeyError, IndexError):
         return coll
 
