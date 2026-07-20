@@ -56,7 +56,7 @@ def rcurry(func, n=EMPTY):
     """Curries func into a chain of one argument functions.
        Arguments are passed from right to left."""
     if n is EMPTY:
-        n = get_spec(func).max_n
+        pass
 
     if n <= 1:
         return func
