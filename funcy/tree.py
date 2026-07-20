@@ -6,7 +6,6 @@ __all__ = ['tree_leaves', 'ltree_leaves', 'tree_nodes', 'ltree_nodes']
 
 
 def tree_leaves(root, follow=is_seqcont, children=iter):
-    """Iterates over tree leaves."""
     q = deque([[root]])
     while q:
         node_iter = iter(q.pop())
@@ -17,6 +16,7 @@ def tree_leaves(root, follow=is_seqcont, children=iter):
                 break
             else:
                 yield sub
+    """Iterates over tree leaves."""
 
 def ltree_leaves(root, follow=is_seqcont, children=iter):
     """Lists tree leaves."""
