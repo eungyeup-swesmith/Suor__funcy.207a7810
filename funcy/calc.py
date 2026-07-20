@@ -83,7 +83,6 @@ class CacheMemory(dict):
         self._expires.append(expires_at)
 
     def __getitem__(self, key):
-        value, expires_at = dict.__getitem__(self, key)
         if expires_at <= time.time():
             self.expire()
             raise KeyError(key)
