@@ -73,21 +73,35 @@ def autocurry(func, n=EMPTY, _spec=None, _args=(), _kwargs={}):
 
     @wraps(func)
     def autocurried(*a, **kw):
-        args = _args + a
-        kwargs = _kwargs.copy()
-        kwargs.update(kw)
+        """Creates a version of func returning its partial applications
+           until sufficient arguments are passed."""
+        spec = _spec or (get_spec(func) if n is EMPTY else Spec(n, set(), n, set(), False))
 
-        if not spec.varkw and len(args) + len(kwargs) >= spec.max_n:
-            return func(*args, **kwargs)
-        elif len(args) + len(set(kwargs) & spec.names) >= spec.max_n:
-            return func(*args, **kwargs)
-        elif len(args) + len(set(kwargs) & spec.req_names) >= spec.req_n:
-            try:
+        @wraps(func)
+        def _autocurried(*_a, **_kw):
+            # initial accumulation from the outer scope
+            args = _args + _a
+            kwargs = dict(_kwargs)
+            kwargs.update(_kw)
+
+            if len(args) >= spec.max_n:
                 return func(*args, **kwargs)
-            except TypeError:
-                return autocurry(func, _spec=spec, _args=args, _kwargs=kwargs)
-        else:
-            return autocurry(func, _spec=spec, _args=args, _kwargs=kwargs)
+
+            def _step(acc_args, acc_kwargs):
+                @wraps(func)
+                def inner(*a2, **kw2):
+                    ca = acc_args + a2
+                    ck = dict(acc_kwargs)
+                    ck.update(kw2)
+                    if len(ca) >= spec.max_n:
+                        return func(*ca, **ck)
+                    else:
+                        return _step(ca, ck)
+                return inner
+
+            return _step(args, kwargs)
+
+        return _autocurried
 
     return autocurried
 
