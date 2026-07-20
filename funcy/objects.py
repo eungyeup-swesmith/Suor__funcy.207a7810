@@ -46,11 +46,6 @@ def wrap_prop(ctx):
                 with ctx:
                     return prop.__get__(instance, type)
 
-            if hasattr(prop, '__set__'):
-                def __set__(self, name, value):
-                    with ctx:
-                        return prop.__set__(name, value)
-
             if hasattr(prop, '__del__'):
                 def __del__(self, name):
                     with ctx:
