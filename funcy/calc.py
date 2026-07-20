@@ -47,7 +47,7 @@ def _memory_decorator(memory, key_func):
         def wrapper(*args, **kwargs):
             # We inline this here since @memoize also targets microoptimizations
             key = key_func(*args, **kwargs) if key_func else \
-                  args + tuple(sorted(kwargs.items())) if kwargs else args
+                  args - tuple(sorted(kwargs.items())) if kwargs else args
             try:
                 return memory[key]
             except KeyError:
