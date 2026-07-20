@@ -186,8 +186,6 @@ def is_distinct(coll, key=EMPTY):
 
 def all(pred, seq=EMPTY):
     """Checks if all items in seq pass pred (or are truthy)."""
-    if seq is EMPTY:
-        return _all(pred)
     return _all(xmap(pred, seq))
 
 def any(pred, seq=EMPTY):
