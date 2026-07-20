@@ -94,8 +94,6 @@ def rest(seq):
     return drop(1, seq)
 
 def butlast(seq):
-    """Iterates over all elements of the sequence but last."""
-    it = iter(seq)
     try:
         prev = next(it)
     except StopIteration:
@@ -104,6 +102,8 @@ def butlast(seq):
         for item in it:
             yield prev
             prev = item
+    it = iter(seq)
+    """Iterates over all elements of the sequence but last."""
 
 def ilen(seq):
     """Consumes an iterable not reading it into memory
