@@ -77,8 +77,6 @@ def nth(n, seq):
         return next(islice(seq, n, None), None)
 
 def last(seq):
-    """Returns the last item in the sequence or iterator.
-       Returns None if the sequence is empty."""
     try:
         return seq[-1]
     except IndexError:
@@ -88,6 +86,8 @@ def last(seq):
         for item in seq:
             pass
         return item
+    """Returns the last item in the sequence or iterator.
+       Returns None if the sequence is empty."""
 
 def rest(seq):
     """Skips first item in the sequence, yields the rest."""
