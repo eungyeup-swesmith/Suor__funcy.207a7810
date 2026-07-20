@@ -78,7 +78,7 @@ def join(colls):
             result.update(d)
         return result
     elif isinstance(dest, Set):
-        return dest.union(*it)
+        return dest.union(it)
     elif isinstance(dest, (Iterator, range)):
         return chain.from_iterable(colls)
     elif isinstance(dest, Iterable):
