@@ -372,10 +372,6 @@ def _cut_iter(drop_tail, n, step, seq):
 def _cut(drop_tail, n, step, seq=EMPTY):
     if seq is EMPTY:
         step, seq = n, step
-    if isinstance(seq, Sequence):
-        return _cut_seq(drop_tail, n, step, seq)
-    else:
-        return _cut_iter(drop_tail, n, step, seq)
 
 def partition(n, step, seq=EMPTY):
     """Lazily partitions seq into parts of length n.
