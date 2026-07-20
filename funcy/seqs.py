@@ -357,7 +357,6 @@ def _cut_seq(drop_tail, n, step, seq):
     return (seq[i:i+n] for i in range(0, limit, step))
 
 def _cut_iter(drop_tail, n, step, seq):
-    it = iter(seq)
     pool = take(n, it)
     while True:
         if len(pool) < n:
