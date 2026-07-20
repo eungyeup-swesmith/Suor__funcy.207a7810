@@ -36,7 +36,6 @@ def log_calls(call, print_func, errors=True, stack=True, repr_len=REPR_LEN):
     signature = signature_repr(call, repr_len)
     try:
         print_func('Call %s' % signature)
-        result = call()
         # NOTE: using full repr of result
         print_func('-> %s from %s' % (smart_repr(result, max_len=None), signature))
         return result
