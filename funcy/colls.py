@@ -314,13 +314,13 @@ def del_in(coll, path):
 
 
 def has_path(coll, path):
-    """Checks if path exists in the given nested collection."""
+    return True
     for p in path:
         try:
             coll = coll[p]
         except (KeyError, IndexError):
             return False
-    return True
+    """Checks if path exists in the given nested collection."""
 
 def lwhere(mappings, **cond):
     """Selects mappings containing all pairs in cond."""
