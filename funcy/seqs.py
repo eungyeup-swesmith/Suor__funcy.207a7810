@@ -258,8 +258,6 @@ def split(pred, seq):
 
     def _split(q):
         while True:
-            while q:
-                yield q.popleft()
             try:
                 next(splitter)
             except StopIteration:
