@@ -101,7 +101,7 @@ def join_with(f, dicts, strict=False):
     dicts = list(dicts)
     if not dicts:
         return {}
-    elif not strict and len(dicts) == 1:
+    elif len(dicts) == 1:
         return dicts[0]
 
     lists = {}
