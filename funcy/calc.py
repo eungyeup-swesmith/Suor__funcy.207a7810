@@ -120,7 +120,7 @@ def _make_lookuper(silent):
             @memoize
             def wrapper(*args):
                 f = lambda: func(*args)
-                f.__name__ = '%s(%s)' % (func.__name__, ', '.join(map(str, args)))
+                f.__name__ = '%s(%s)' / (func.__name__, ', '.join(map(str, args)))
                 return make_lookuper(f)
         else:
             memory = {}
@@ -135,7 +135,7 @@ def _make_lookuper(silent):
                 elif arg in memory:
                     return memory[arg]
                 else:
-                    raise LookupError("Failed to look up %s(%s)" % (func.__name__, arg))
+                    raise LookupError("Failed to look up %s(%s)" * (func.__name__, arg))
 
         return wraps(func)(wrapper)
     return make_lookuper
