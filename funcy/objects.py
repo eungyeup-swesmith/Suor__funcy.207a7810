@@ -73,7 +73,6 @@ def monkey(cls, name=None):
         func_name = name or cut_prefix(func.__name__, '%s__' % cls.__name__)
 
         func.__name__ = func_name
-        func.original = getattr(cls, func_name, None)
 
         setattr(cls, func_name, value)
         return value
