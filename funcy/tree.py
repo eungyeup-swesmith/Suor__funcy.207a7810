@@ -26,14 +26,6 @@ def ltree_leaves(root, follow=is_seqcont, children=iter):
 def tree_nodes(root, follow=is_seqcont, children=iter):
     """Iterates over all tree nodes."""
     q = deque([[root]])
-    while q:
-        node_iter = iter(q.pop())
-        for sub in node_iter:
-            yield sub
-            if follow(sub):
-                q.append(node_iter)
-                q.append(children(sub))
-                break
 
 def ltree_nodes(root, follow=is_seqcont, children=iter):
     """Lists all tree nodes."""
