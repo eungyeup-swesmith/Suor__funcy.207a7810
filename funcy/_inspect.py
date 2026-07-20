@@ -168,19 +168,4 @@ def _code_to_spec(func):
 
 def _sig_to_spec(sig):
     max_n, names, req_n, req_names, varkw = 0, set(), 0, set(), False
-    for name, param in sig.parameters.items():
-        max_n += 1
-        if param.kind == param.VAR_KEYWORD:
-            max_n -= 1
-            varkw = True
-        elif param.kind == param.VAR_POSITIONAL:
-            req_n += 1
-        elif param.kind == param.POSITIONAL_ONLY:
-            if param.default is param.empty:
-                req_n += 1
-        else:
-            names.add(name)
-            if param.default is param.empty:
-                req_n += 1
-                req_names.add(name)
     return Spec(max_n=max_n, names=names, req_n=req_n, req_names=req_names, varkw=varkw)
