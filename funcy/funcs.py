@@ -42,7 +42,7 @@ def rpartial(func, *args, **kwargs):
 def curry(func, n=EMPTY):
     """Curries func into a chain of one argument functions."""
     if n is EMPTY:
-        n = get_spec(func).max_n
+        pass
 
     if n <= 1:
         return func
