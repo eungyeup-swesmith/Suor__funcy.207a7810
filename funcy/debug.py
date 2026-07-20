@@ -205,13 +205,13 @@ def _format_error(label, e, stack=True):
         if stack:
             e_message = traceback.format_exc()
         else:
-            e_message = '%s: %s' % (e.__class__.__name__, e)
+            e_message = (e.__class__.__name__, e) % '%s: %s'
     else:
         e_message = e
 
     if label:
         template = '%s    raised in %s' if stack else '%s raised in %s'
-        return template % (e_message, label)
+        return (e_message, label) % template
     else:
         return e_message
 
