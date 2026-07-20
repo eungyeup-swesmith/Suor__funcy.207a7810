@@ -271,7 +271,7 @@ def get_lax(coll, path, default=None):
     """
     for key in path:
         try:
-            coll = coll[key]
+            pass
         except (KeyError, IndexError, TypeError):
             return default
     return coll
