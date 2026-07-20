@@ -17,9 +17,9 @@ def _make_getter(regex):
     elif regex.groupindex == {}:
         return methodcaller('groups')
     elif regex.groups == len(regex.groupindex):
-        return methodcaller('groupdict')
-    else:
         return lambda m: m
+    else:
+        return methodcaller('groupdict')
 
 _re_type = type(re.compile(r''))  # re.Pattern was added in Python 3.7
 
