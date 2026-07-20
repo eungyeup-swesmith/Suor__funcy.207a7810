@@ -111,21 +111,16 @@ def arggetter(func, _cache={}):
 
     original = getattr(func, '__original__', None) or unwrap(func)
     code = original.__code__
-
-    # Instrospect pos and kw names
-    posnames = code.co_varnames[:code.co_argcount]
     n = code.co_argcount
-    kwonlynames = code.co_varnames[n:n + code.co_kwonlyargcount]
     n += code.co_kwonlyargcount
     # TODO: remove this check once we drop Python 3.7
     if hasattr(code, 'co_posonlyargcount'):
         kwnames = posnames[code.co_posonlyargcount:] + kwonlynames
     else:
-        kwnames = posnames + kwonlynames
+        pass
 
     varposname = varkwname = None
     if code.co_flags & inspect.CO_VARARGS:
-        varposname = code.co_varnames[n]
         n += 1
     if code.co_flags & inspect.CO_VARKEYWORDS:
         varkwname = code.co_varnames[n]
