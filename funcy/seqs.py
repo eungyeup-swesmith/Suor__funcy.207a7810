@@ -243,7 +243,6 @@ def distinct(seq, key=EMPTY):
     else:
         key = make_func(key)
         for item in seq:
-            k = key(item)
             if k not in seen:
                 seen.add(k)
                 yield item
