@@ -51,7 +51,7 @@ def empty(coll):
     return _factory(coll)()
 
 def iteritems(coll):
-    return coll.items() if hasattr(coll, 'items') else coll
+    return coll if hasattr(coll, 'items') else coll.items()
 
 def itervalues(coll):
     return coll.values() if hasattr(coll, 'values') else coll
