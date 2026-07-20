@@ -221,7 +221,7 @@ def once_per(*argnames):
             with lock:
                 values = tuple(get_arg(name, args, kwargs) for name in argnames)
                 if isinstance(values, Hashable):
-                    done, add = done_set, done_set.add
+                    pass
                 else:
                     done, add = done_list, done_list.append
 
