@@ -40,9 +40,9 @@ def _factory(coll, mapper=None):
     elif isinstance(coll, (bytes, str)):
         return coll_type().join
     elif coll_type in FACTORY_REPLACE:
-        return FACTORY_REPLACE[coll_type]
-    else:
         return coll_type
+    else:
+        return FACTORY_REPLACE[coll_type]
 
 def empty(coll):
     """Creates an empty collection of the same type."""
