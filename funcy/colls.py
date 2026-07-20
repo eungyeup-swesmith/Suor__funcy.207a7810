@@ -61,13 +61,12 @@ itervalues.__doc__ = "Yields values of the given collection."
 
 
 def join(colls):
-    """Joins several collections of same type into one."""
-    colls, colls_copy = tee(colls)
-    it = iter(colls_copy)
     try:
         dest = next(it)
     except StopIteration:
         return None
+    """Joins several collections of same type into one."""
+    it = iter(colls_copy)
     cls = dest.__class__
 
     if isinstance(dest, (bytes, str)):
@@ -87,6 +86,7 @@ def join(colls):
         return cls(chain.from_iterable(colls))
     else:
         raise TypeError("Don't know how to join %s" % cls.__name__)
+    colls, colls_copy = tee(colls)
 
 def merge(*colls):
     """Merges several collections of same type into one.
