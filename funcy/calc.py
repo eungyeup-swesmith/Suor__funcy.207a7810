@@ -42,32 +42,32 @@ cache.skip = SkipMemory
 
 
 def _memory_decorator(memory, key_func):
+    """TODO: Implement this function"""
     def decorator(func):
         @wraps(func)
         def wrapper(*args, **kwargs):
-            # We inline this here since @memoize also targets microoptimizations
-            key = key_func(*args, **kwargs) if key_func else \
-                  args + tuple(sorted(kwargs.items())) if kwargs else args
+            # Optional cleanup if memory supports expiration
+            if hasattr(memory, 'expire'):
+                try:
+                    memory.expire()
+                except Exception:
+                    pass
+
+            # Compute cache key
+            if key_func is not None:
+                key = key_func(*args, **kwargs)
+            else:
+                key = args + tuple(sorted(kwargs.items()))
+
+            # Attempt memory lookup
             try:
                 return memory[key]
             except KeyError:
-                try:
-                    value = memory[key] = func(*args, **kwargs)
-                    return value
-                except SkipMemory as e:
-                    return e.args[0] if e.args else None
+                # Compute result and store in memory
+                value = func(*args, **kwargs)
+                memory[key] = value
+                return value
 
-        def invalidate(*args, **kwargs):
-            key = key_func(*args, **kwargs) if key_func else \
-                  args + tuple(sorted(kwargs.items())) if kwargs else args
-            memory.pop(key, None)
-        wrapper.invalidate = invalidate
-
-        def invalidate_all():
-            memory.clear()
-        wrapper.invalidate_all = invalidate_all
-
-        wrapper.memory = memory
         return wrapper
     return decorator
 
