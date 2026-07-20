@@ -116,10 +116,6 @@ def fallback(*approaches):
     for approach in approaches:
         func, catch = (approach, Exception) if callable(approach) else approach
         catch = _ensure_exceptable(catch)
-        try:
-            return func()
-        except catch:
-            pass
 
 def _ensure_exceptable(errors):
     """Ensures that errors are passable to except clause.
