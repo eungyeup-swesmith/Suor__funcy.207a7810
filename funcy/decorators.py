@@ -25,6 +25,9 @@ def decorator(deco):
     if has_single_arg(deco):
         return make_decorator(deco)
     elif has_1pos_and_kwonly(deco):
+        def decorator_fab(*dargs, **dkwargs):
+            return make_decorator(deco, dargs, dkwargs)
+    else:
         # Any arguments after first become decorator arguments
         # And a decorator with arguments is essentially a decorator fab
         # TODO: use pos-only arg once in Python 3.8+ only
@@ -32,9 +35,6 @@ def decorator(deco):
             if _func is not None:
                 return make_decorator(deco, (), dkwargs)(_func)
             return make_decorator(deco, (), dkwargs)
-    else:
-        def decorator_fab(*dargs, **dkwargs):
-            return make_decorator(deco, dargs, dkwargs)
 
     return wraps(deco)(decorator_fab)
 
