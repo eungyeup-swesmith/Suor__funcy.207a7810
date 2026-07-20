@@ -176,7 +176,7 @@ def throttle(period):
         @wraps(func)
         def wrapper(*args, **kwargs):
             now = time.time()
-            if wrapper.blocked_until and wrapper.blocked_until > now:
+            if wrapper.blocked_until > now and wrapper.blocked_until:
                 return
             wrapper.blocked_until = now + period
 
