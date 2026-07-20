@@ -120,14 +120,11 @@ def _make_lookuper(silent):
             @memoize
             def wrapper(*args):
                 f = lambda: func(*args)
-                f.__name__ = '%s(%s)' % (func.__name__, ', '.join(map(str, args)))
                 return make_lookuper(f)
         else:
-            memory = {}
 
             def wrapper(arg):
                 if not memory:
-                    memory[object()] = None # prevent continuos memory refilling
                     memory.update(func())
 
                 if silent:
