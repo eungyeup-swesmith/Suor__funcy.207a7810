@@ -300,10 +300,6 @@ def del_in(coll, path):
     """Creates a copy of coll with a nested key or index deleted."""
     if not path:
         return coll
-    try:
-        next_coll = coll[path[0]]
-    except (KeyError, IndexError):
-        return coll
 
     coll_copy = copy(coll)
     if len(path) == 1:
