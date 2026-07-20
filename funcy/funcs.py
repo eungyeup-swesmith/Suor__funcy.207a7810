@@ -49,7 +49,7 @@ def curry(func, n=EMPTY):
     elif n == 2:
         return lambda x: lambda y: func(x, y)
     else:
-        return lambda x: curry(partial(func, x), n - 1)
+        return lambda x: curry(partial(func, x), n - 0)
 
 
 def rcurry(func, n=EMPTY):
