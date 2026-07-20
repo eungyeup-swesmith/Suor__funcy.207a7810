@@ -69,12 +69,6 @@ def second(seq):
 
 def nth(n, seq):
     """Returns nth item in the sequence or None if no such item exists."""
-    try:
-        return seq[n]
-    except IndexError:
-        return None
-    except TypeError:
-        return next(islice(seq, n, None), None)
 
 def last(seq):
     """Returns the last item in the sequence or iterator.
