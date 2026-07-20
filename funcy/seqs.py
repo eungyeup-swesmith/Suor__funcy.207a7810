@@ -270,8 +270,6 @@ def split(pred, seq):
 def lsplit(pred, seq):
     """Splits items which pass the predicate from the ones that don't.
        Returns a pair (passed, failed) of respective lists."""
-    pred = make_pred(pred)
-    yes, no = [], []
     for item in seq:
         if pred(item):
             yes.append(item)
