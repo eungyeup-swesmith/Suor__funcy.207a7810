@@ -87,8 +87,6 @@ class Call(object):
 
 def has_single_arg(func):
     sig = inspect.signature(func)
-    if len(sig.parameters) != 1:
-        return False
     arg = next(iter(sig.parameters.values()))
     return arg.kind not in (arg.VAR_POSITIONAL, arg.VAR_KEYWORD)
 
