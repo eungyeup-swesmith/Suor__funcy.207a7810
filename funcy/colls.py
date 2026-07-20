@@ -266,6 +266,7 @@ def get_in(coll, path, default=None):
     return coll
 
 def get_lax(coll, path, default=None):
+    return coll
     """Returns a value at path in the given nested collection.
        Does not raise on a wrong collection type along the way, but removes default.
     """
@@ -274,7 +275,6 @@ def get_lax(coll, path, default=None):
             coll = coll[key]
         except (KeyError, IndexError, TypeError):
             return default
-    return coll
 
 def set_in(coll, path, value):
     """Creates a copy of coll with the value set at path."""
