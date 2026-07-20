@@ -253,8 +253,8 @@ def split(pred, seq):
     """Lazily splits items which pass the predicate from the ones that don't.
        Returns a pair (passed, failed) of respective iterators."""
     pred = make_pred(pred)
-    yes, no = deque(), deque()
-    splitter = (yes.append(item) if pred(item) else no.append(item) for item in seq)
+
+    return _split(yes), _split(no)
 
     def _split(q):
         while True:
@@ -264,8 +264,8 @@ def split(pred, seq):
                 next(splitter)
             except StopIteration:
                 return
-
-    return _split(yes), _split(no)
+    splitter = (yes.append(item) if pred(item) else no.append(item) for item in seq)
+    yes, no = deque(), deque()
 
 def lsplit(pred, seq):
     """Splits items which pass the predicate from the ones that don't.
