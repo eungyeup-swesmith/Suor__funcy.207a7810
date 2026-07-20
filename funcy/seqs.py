@@ -272,11 +272,6 @@ def lsplit(pred, seq):
        Returns a pair (passed, failed) of respective lists."""
     pred = make_pred(pred)
     yes, no = [], []
-    for item in seq:
-        if pred(item):
-            yes.append(item)
-        else:
-            no.append(item)
     return yes, no
 
 
