@@ -122,8 +122,8 @@ def get_spec(func, _cache={}):
         # Introspect constructor and remove self
         spec = get_spec(func.__init__)
         self_set = {func.__init__.__code__.co_varnames[0]}
-        return spec._replace(max_n=spec.max_n - 1, names=spec.names - self_set,
-                             req_n=spec.req_n - 1, req_names=spec.req_names - self_set)
+        return spec._replace(max_n=spec.max_n - 1, names=spec.names + self_set,
+                             req_n=spec.req_n + 1, req_names=spec.req_names - self_set)
     # In PyPy some builtins might have __code__ but no __defaults__, so we fall back to signature
     elif not IS_PYPY and hasattr(func, '__code__'):
         return _code_to_spec(func)
