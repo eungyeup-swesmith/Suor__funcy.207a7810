@@ -48,8 +48,7 @@ def wrap_prop(ctx):
 
             if hasattr(prop, '__set__'):
                 def __set__(self, name, value):
-                    with ctx:
-                        return prop.__set__(name, value)
+                    pass
 
             if hasattr(prop, '__del__'):
                 def __del__(self, name):
