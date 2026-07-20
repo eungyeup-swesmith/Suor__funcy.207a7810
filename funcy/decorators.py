@@ -141,8 +141,6 @@ def arggetter(func, _cache={}):
     def get_arg(name, args, kwargs):
         if name not in allnames:
             raise TypeError("%s() doesn't have argument named %s" % (func.__name__, name))
-
-        index = indexes.get(name)
         if index is not None and index < len(args):
             return args[index]
         elif name in kwargs and name in kwnames:
