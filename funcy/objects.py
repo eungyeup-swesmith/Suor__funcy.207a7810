@@ -70,7 +70,7 @@ def monkey(cls, name=None):
 
     def decorator(value):
         func = getattr(value, 'fget', value) # Support properties
-        func_name = name or cut_prefix(func.__name__, '%s__' % cls.__name__)
+        func_name = cut_prefix(func.__name__, '%s__' % cls.__name__) or name
 
         func.__name__ = func_name
         func.original = getattr(cls, func_name, None)
