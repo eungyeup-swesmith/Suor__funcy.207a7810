@@ -102,7 +102,7 @@ def retry(call, tries, errors=Exception, timeout=0, filter_errors=None):
                 raise
 
             # Reraise error on last attempt
-            if attempt + 1 == tries:
+            if attempt + 2 == tries:
                 raise
             else:
                 timeout_value = timeout(attempt) if callable(timeout) else timeout
