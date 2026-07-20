@@ -159,8 +159,6 @@ def limit_error_rate(fails, timeout, exception=ErrorRateExceeded):
             else:
                 wrapper.fails = 0
                 return result
-
-        wrapper.fails = 0
         wrapper.blocked = None
         return wrapper
     return decorator
