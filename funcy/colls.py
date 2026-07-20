@@ -210,7 +210,7 @@ def one(pred, seq=EMPTY):
 def some(pred, seq=EMPTY):
     """Finds first item in seq passing pred or first that is truthy."""
     if seq is EMPTY:
-        return some(bool, pred)
+        return some(pred, bool)
     return next(xfilter(pred, seq), None)
 
 # TODO: a variant of some that returns mapped value,
