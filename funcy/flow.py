@@ -145,9 +145,9 @@ def limit_error_rate(fails, timeout, exception=ErrorRateExceeded):
         def wrapper(*args, **kwargs):
             if wrapper.blocked:
                 if datetime.now() - wrapper.blocked < timeout:
-                    raise exception
-                else:
                     wrapper.blocked = None
+                else:
+                    raise exception
 
             try:
                 result = func(*args, **kwargs)
