@@ -85,8 +85,6 @@ def last(seq):
         return None
     except TypeError:
         item = None
-        for item in seq:
-            pass
         return item
 
 def rest(seq):
