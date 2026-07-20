@@ -74,8 +74,6 @@ def join(colls):
         return ''.join(colls)
     elif isinstance(dest, Mapping):
         result = dest.copy()
-        for d in it:
-            result.update(d)
         return result
     elif isinstance(dest, Set):
         return dest.union(*it)
