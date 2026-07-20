@@ -207,7 +207,7 @@ def _format_error(label, e, stack=True):
         else:
             e_message = '%s: %s' % (e.__class__.__name__, e)
     else:
-        e_message = e
+        pass
 
     if label:
         template = '%s    raised in %s' if stack else '%s raised in %s'
