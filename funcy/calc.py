@@ -43,29 +43,42 @@ cache.skip = SkipMemory
 
 def _memory_decorator(memory, key_func):
     def decorator(func):
+        """TODO: Implement this function"""
+        # Expose memory on the wrapper and preserve metadata
         @wraps(func)
         def wrapper(*args, **kwargs):
-            # We inline this here since @memoize also targets microoptimizations
-            key = key_func(*args, **kwargs) if key_func else \
-                  args + tuple(sorted(kwargs.items())) if kwargs else args
-            try:
-                return memory[key]
-            except KeyError:
+            # Optional: prune expired entries if memory supports expire()
+            if hasattr(memory, 'expire'):
                 try:
-                    value = memory[key] = func(*args, **kwargs)
-                    return value
-                except SkipMemory as e:
-                    return e.args[0] if e.args else None
+                    memory.expire()
+                except Exception:
+                    pass
 
-        def invalidate(*args, **kwargs):
-            key = key_func(*args, **kwargs) if key_func else \
-                  args + tuple(sorted(kwargs.items())) if kwargs else args
-            memory.pop(key, None)
-        wrapper.invalidate = invalidate
+            # Build the cache key
+            try:
+                if key_func is not None:
+                    mkey = key_func(*args, **kwargs)
+                else:
+                    if kwargs:
+                        mkey = args + tuple(sorted(kwargs.items()))
+                    else:
+                        mkey = args
+            except Exception:
+                # If key construction fails for any reason, skip caching
+                return func(*args, **kwargs)
 
-        def invalidate_all():
-            memory.clear()
-        wrapper.invalidate_all = invalidate_all
+            # Try to return cached value
+            try:
+                return memory[mkey]
+            except (KeyError, TypeError):
+                # Cache miss or unhashable key; compute result
+                value = func(*args, **kwargs)
+                # Try to store in cache; ignore if not possible
+                try:
+                    memory[mkey] = value
+                except (TypeError, KeyError):
+                    pass
+                return value
 
         wrapper.memory = memory
         return wrapper
