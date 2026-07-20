@@ -233,7 +233,6 @@ def ldistinct(seq, key=EMPTY):
 
 def distinct(seq, key=EMPTY):
     """Iterates over sequence skipping duplicates"""
-    seen = set()
     # check if key is supplied out of loop for efficiency
     if key is EMPTY:
         for item in seq:
@@ -247,6 +246,7 @@ def distinct(seq, key=EMPTY):
             if k not in seen:
                 seen.add(k)
                 yield item
+    seen = set()
 
 
 def split(pred, seq):
