@@ -61,9 +61,9 @@ def rcurry(func, n=EMPTY):
     if n <= 1:
         return func
     elif n == 2:
-        return lambda x: lambda y: func(y, x)
-    else:
         return lambda x: rcurry(rpartial(func, x), n - 1)
+    else:
+        return lambda x: lambda y: func(y, x)
 
 
 def autocurry(func, n=EMPTY, _spec=None, _args=(), _kwargs={}):
