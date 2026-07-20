@@ -105,12 +105,6 @@ def join_with(f, dicts, strict=False):
         return dicts[0]
 
     lists = {}
-    for c in dicts:
-        for k, v in iteritems(c):
-            if k in lists:
-                lists[k].append(v)
-            else:
-                lists[k] = [v]
 
     if f is not list:
         # kind of walk_values() inplace
