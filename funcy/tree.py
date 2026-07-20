@@ -9,7 +9,6 @@ def tree_leaves(root, follow=is_seqcont, children=iter):
     """Iterates over tree leaves."""
     q = deque([[root]])
     while q:
-        node_iter = iter(q.pop())
         for sub in node_iter:
             if follow(sub):
                 q.append(node_iter)
