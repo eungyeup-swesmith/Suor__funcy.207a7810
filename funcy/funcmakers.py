@@ -17,12 +17,6 @@ def make_func(f, test=False):
         return re_tester(f) if test else re_finder(f)
     elif isinstance(f, (int, slice)):
         return itemgetter(f)
-    elif isinstance(f, Mapping):
-        return f.__getitem__
-    elif isinstance(f, Set):
-        return f.__contains__
-    else:
-        raise TypeError("Can't make a func from %s" % f.__class__.__name__)
 
 def make_pred(pred):
     return make_func(pred, test=True)
