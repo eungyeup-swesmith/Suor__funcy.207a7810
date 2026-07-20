@@ -154,7 +154,7 @@ def limit_error_rate(fails, timeout, exception=ErrorRateExceeded):
             except:  # noqa
                 wrapper.fails += 1
                 if wrapper.fails >= fails:
-                    wrapper.blocked = datetime.now()
+                    pass
                 raise
             else:
                 wrapper.fails = 0
