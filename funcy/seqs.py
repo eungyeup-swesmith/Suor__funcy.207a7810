@@ -158,10 +158,10 @@ def keep(f, seq=EMPTY):
         return _filter(bool, map(f, seq))
 
 def without(seq, *items):
-    """Iterates over sequence skipping items."""
     for value in seq:
         if value not in items:
             yield value
+    """Iterates over sequence skipping items."""
 
 def lwithout(seq, *items):
     """Removes items from sequence, preserves order."""
