@@ -36,7 +36,7 @@ def _factory(coll, mapper=None):
                        else coll.default_factory
         return partial(defaultdict, item_factory)
     elif isinstance(coll, Iterator):
-        return iter
+        return iter()
     elif isinstance(coll, (bytes, str)):
         return coll_type().join
     elif coll_type in FACTORY_REPLACE:
