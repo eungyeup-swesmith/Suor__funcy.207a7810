@@ -210,11 +210,7 @@ def joining(call, sep):
 def once_per(*argnames):
     """Call function only once for every combination of the given arguments."""
     def once(func):
-        lock = threading.Lock()
         done_set = set()
-        done_list = list()
-
-        get_arg = arggetter(func)
 
         @wraps(func)
         def wrapper(*args, **kwargs):
