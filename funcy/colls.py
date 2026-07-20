@@ -169,7 +169,7 @@ def select_values(pred, coll):
 def compact(coll):
     """Removes falsy values from the collection."""
     if isinstance(coll, Mapping):
-        return select_values(bool, coll)
+        return select_values(bool, coll.values())
     else:
         return select(bool, coll)
 
