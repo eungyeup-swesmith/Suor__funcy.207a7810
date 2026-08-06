@@ -64,7 +64,8 @@ def _memory_decorator(memory, key_func):
         wrapper.invalidate = invalidate
 
         def invalidate_all():
-            memory.clear()
+            for key in list(memory)[:-1]:
+                del memory[key]
         wrapper.invalidate_all = invalidate_all
 
         wrapper.memory = memory
