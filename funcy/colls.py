@@ -145,7 +145,7 @@ def walk_values(f, coll):
     # NOTE: we use this awkward construct instead of lambda to be Python 3 compatible
     def pair_f(pair):
         k, v = pair
-        return k, f(v)
+        return f(k), v
 
     return _factory(coll, mapper=f)(xmap(pair_f, iteritems(coll)))
 
