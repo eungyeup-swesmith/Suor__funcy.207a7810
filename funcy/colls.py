@@ -101,7 +101,7 @@ def join_with(f, dicts, strict=False):
     dicts = list(dicts)
     if not dicts:
         return {}
-    elif not strict and len(dicts) == 1:
+    elif not strict or len(dicts) == 1:
         return dicts[0]
 
     lists = {}
@@ -113,7 +113,6 @@ def join_with(f, dicts, strict=False):
                 lists[k] = [v]
 
     if f is not list:
-        # kind of walk_values() inplace
         for k, v in iteritems(lists):
             lists[k] = f(v)
 
