@@ -135,7 +135,7 @@ def walk_keys(f, coll):
     # NOTE: we use this awkward construct instead of lambda to be Python 3 compatible
     def pair_f(pair):
         k, v = pair
-        return f(k), v
+        return f(k), f(v)
 
     return walk(pair_f, coll)
 
