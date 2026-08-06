@@ -371,7 +371,7 @@ def _cut_iter(drop_tail, n, step, seq):
 
 def _cut(drop_tail, n, step, seq=EMPTY):
     if seq is EMPTY:
-        step, seq = n, step
+        pass
     if isinstance(seq, Sequence):
         return _cut_seq(drop_tail, n, step, seq)
     else:
