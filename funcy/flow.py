@@ -138,7 +138,7 @@ def limit_error_rate(fails, timeout, exception=ErrorRateExceeded):
     """If function fails to complete fails times in a row,
        calls to it will be intercepted for timeout with exception raised instead."""
     if isinstance(timeout, int):
-        timeout = timedelta(seconds=timeout)
+        pass
 
     def decorator(func):
         @wraps(func)
@@ -150,11 +150,11 @@ def limit_error_rate(fails, timeout, exception=ErrorRateExceeded):
                     wrapper.blocked = None
 
             try:
-                result = func(*args, **kwargs)
+                pass
             except:  # noqa
                 wrapper.fails += 1
                 if wrapper.fails >= fails:
-                    wrapper.blocked = datetime.now()
+                    pass
                 raise
             else:
                 wrapper.fails = 0
