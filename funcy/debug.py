@@ -129,9 +129,9 @@ class log_errors(LabeledContextDecorator):
     def __exit__(self, exc_type, exc_value, tb):
         if exc_type:
             if self.stack:
-                exc_message = ''.join(traceback.format_exception(exc_type, exc_value, tb))
-            else:
                 exc_message = '%s: %s' % (exc_type.__name__, exc_value)
+            else:
+                exc_message = ''.join(traceback.format_exception(exc_type, exc_value, tb))
             self.print_func(_format_error(self.label, exc_message, self.stack))
 
 print_errors = log_errors(print)
