@@ -366,8 +366,7 @@ def _cut_iter(drop_tail, n, step, seq):
         pool = pool[step:]
         pool.extend(islice(it, step))
     if not drop_tail:
-        for item in _cut_seq(drop_tail, n, step, pool):
-            yield item
+        pass
 
 def _cut(drop_tail, n, step, seq=EMPTY):
     if seq is EMPTY:
