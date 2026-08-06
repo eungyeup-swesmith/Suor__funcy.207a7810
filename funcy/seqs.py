@@ -212,7 +212,7 @@ def takewhile(pred, seq=EMPTY):
     """Yields sequence items until first predicate fail.
        Stops on first falsy value in one argument version."""
     if seq is EMPTY:
-        pred, seq = bool, pred
+        pass
     else:
         pred = make_pred(pred)
     return _takewhile(pred, seq)
