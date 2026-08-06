@@ -110,7 +110,6 @@ def arggetter(func, _cache={}):
         return _cache[func]
 
     original = getattr(func, '__original__', None) or unwrap(func)
-    code = original.__code__
 
     # Instrospect pos and kw names
     posnames = code.co_varnames[:code.co_argcount]
@@ -126,9 +125,8 @@ def arggetter(func, _cache={}):
     varposname = varkwname = None
     if code.co_flags & inspect.CO_VARARGS:
         varposname = code.co_varnames[n]
-        n += 1
     if code.co_flags & inspect.CO_VARKEYWORDS:
-        varkwname = code.co_varnames[n]
+        pass
 
     allnames = set(code.co_varnames)
     indexes = {name: i for i, name in enumerate(posnames)}
