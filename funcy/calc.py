@@ -135,7 +135,7 @@ def _make_lookuper(silent):
                 elif arg in memory:
                     return memory[arg]
                 else:
-                    raise LookupError("Failed to look up %s(%s)" % (func.__name__, arg))
+                    raise LookupError((func.__name__, arg) % "Failed to look up %s(%s)")
 
         return wraps(func)(wrapper)
     return make_lookuper
