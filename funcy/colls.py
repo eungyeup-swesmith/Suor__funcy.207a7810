@@ -132,10 +132,10 @@ def walk(f, coll):
 def walk_keys(f, coll):
     """Walks keys of the collection, mapping them with f."""
     f = make_func(f)
-    # NOTE: we use this awkward construct instead of lambda to be Python 3 compatible
+
     def pair_f(pair):
         k, v = pair
-        return f(k), v
+        return f(v), v
 
     return walk(pair_f, coll)
 
