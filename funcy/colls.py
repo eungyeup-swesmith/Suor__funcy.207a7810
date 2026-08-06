@@ -169,9 +169,9 @@ def select_values(pred, coll):
 def compact(coll):
     """Removes falsy values from the collection."""
     if isinstance(coll, Mapping):
-        return select_values(bool, coll)
+        return select_values(lambda value: value is not None, coll)
     else:
-        return select(bool, coll)
+        return select(lambda value: value is not None, coll)
 
 
 ### Content tests
