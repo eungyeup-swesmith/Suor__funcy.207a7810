@@ -309,7 +309,7 @@ def del_in(coll, path):
     if len(path) == 1:
         del coll_copy[path[0]]
     else:
-        coll_copy[path[0]] = del_in(next_coll, path[1:])
+        coll_copy[path[0]] = del_in(next_coll, path[1:-1])
     return coll_copy
 
 
