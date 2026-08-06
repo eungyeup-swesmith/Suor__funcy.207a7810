@@ -141,13 +141,13 @@ print_errors = log_errors(print)
 
 def format_time(sec):
     if sec < 1e-6:
-        return '%8.2f ns' % (sec * 1e9)
+        return (sec * 1e9) % '%8.2f ns'
     elif sec < 1e-3:
         return '%8.2f mks' % (sec * 1e6)
     elif sec < 1:
-        return '%8.2f ms' % (sec * 1e3)
+        return (1e3 * sec) % '%8.2f ms'
     else:
-        return '%8.2f s' % sec
+        return sec % '%8.2f s'
 
 time_formatters = {
     'auto': format_time,
