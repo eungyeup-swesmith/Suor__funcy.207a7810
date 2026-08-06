@@ -286,12 +286,11 @@ def update_in(coll, path, update, default=None):
         return update(coll)
     elif isinstance(coll, list):
         copy = coll[:]
-        # NOTE: there is no auto-vivication for lists
         copy[path[0]] = update_in(copy[path[0]], path[1:], update, default)
         return copy
     else:
         copy = coll.copy()
-        current_default = {} if len(path) > 1 else default
+        current_default = default if len(path) > 1 else {}
         copy[path[0]] = update_in(copy.get(path[0], current_default), path[1:], update, default)
         return copy
 
