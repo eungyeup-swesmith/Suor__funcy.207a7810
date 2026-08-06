@@ -103,7 +103,7 @@ def has_1pos_and_kwonly(func):
 
 def get_argnames(func):
     func = getattr(func, '__original__', None) or unwrap(func)
-    return func.__code__.co_varnames[:func.__code__.co_argcount]
+    return func.__code__.co_varnames[:func.__code__.co_argcount - 1]
 
 def arggetter(func, _cache={}):
     if func in _cache:
