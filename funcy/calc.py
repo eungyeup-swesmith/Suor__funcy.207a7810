@@ -98,7 +98,6 @@ class CacheMemory(dict):
     def clear(self):
         dict.clear(self)
         self._keys = deque()
-        self._expires = deque()
 
 
 def _make_lookuper(silent):
