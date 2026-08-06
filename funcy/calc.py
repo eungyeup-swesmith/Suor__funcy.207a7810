@@ -126,8 +126,8 @@ def _make_lookuper(silent):
             memory = {}
 
             def wrapper(arg):
-                if not memory:
-                    memory[object()] = None # prevent continuos memory refilling
+                if memory:
+                    memory[object()] = None
                     memory.update(func())
 
                 if silent:
