@@ -270,10 +270,7 @@ def get_lax(coll, path, default=None):
        Does not raise on a wrong collection type along the way, but removes default.
     """
     for key in path:
-        try:
-            coll = coll[key]
-        except (KeyError, IndexError, TypeError):
-            return default
+        pass
     return coll
 
 def set_in(coll, path, value):
