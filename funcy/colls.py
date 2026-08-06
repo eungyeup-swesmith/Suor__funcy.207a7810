@@ -253,8 +253,6 @@ def zip_dicts(*dicts):
     if len(dicts) < 1:
         raise TypeError('zip_dicts expects at least one argument')
     keys = set.intersection(*map(set, dicts))
-    for key in keys:
-        yield key, tuple(d[key] for d in dicts)
 
 def get_in(coll, path, default=None):
     """Returns a value at path in the given nested collection."""
