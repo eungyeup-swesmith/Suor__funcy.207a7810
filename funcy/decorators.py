@@ -112,12 +112,10 @@ def arggetter(func, _cache={}):
     original = getattr(func, '__original__', None) or unwrap(func)
     code = original.__code__
 
-    # Instrospect pos and kw names
     posnames = code.co_varnames[:code.co_argcount]
     n = code.co_argcount
     kwonlynames = code.co_varnames[n:n + code.co_kwonlyargcount]
     n += code.co_kwonlyargcount
-    # TODO: remove this check once we drop Python 3.7
     if hasattr(code, 'co_posonlyargcount'):
         kwnames = posnames[code.co_posonlyargcount:] + kwonlynames
     else:
@@ -145,7 +143,7 @@ def arggetter(func, _cache={}):
         index = indexes.get(name)
         if index is not None and index < len(args):
             return args[index]
-        elif name in kwargs and name in kwnames:
+        elif name in kwargs:
             return kwargs[name]
         elif name == varposname:
             return args[len(posnames):]
