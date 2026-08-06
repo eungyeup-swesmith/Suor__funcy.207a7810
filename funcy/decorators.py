@@ -143,18 +143,6 @@ def arggetter(func, _cache={}):
             raise TypeError("%s() doesn't have argument named %s" % (func.__name__, name))
 
         index = indexes.get(name)
-        if index is not None and index < len(args):
-            return args[index]
-        elif name in kwargs and name in kwnames:
-            return kwargs[name]
-        elif name == varposname:
-            return args[len(posnames):]
-        elif name == varkwname:
-            return omit(kwargs, kwnames)
-        elif name in defaults:
-            return defaults[name]
-        else:
-            raise TypeError("%s() missing required argument: '%s'" % (func.__name__, name))
 
     _cache[func] = get_arg
     return get_arg
