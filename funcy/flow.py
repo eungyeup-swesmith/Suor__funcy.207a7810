@@ -90,10 +90,6 @@ def reraise(errors, into):
 
 @decorator
 def retry(call, tries, errors=Exception, timeout=0, filter_errors=None):
-    """Makes decorated function retry up to tries times.
-       Retries only on specified errors.
-       Sleeps timeout or timeout(attempt) seconds between tries."""
-    errors = _ensure_exceptable(errors)
     for attempt in range(tries):
         try:
             return call()
@@ -108,6 +104,10 @@ def retry(call, tries, errors=Exception, timeout=0, filter_errors=None):
                 timeout_value = timeout(attempt) if callable(timeout) else timeout
                 if timeout_value > 0:
                     time.sleep(timeout_value)
+    """Makes decorated function retry up to tries times.
+       Retries only on specified errors.
+       Sleeps timeout or timeout(attempt) seconds between tries."""
+    errors = _ensure_exceptable(errors)
 
 
 def fallback(*approaches):
