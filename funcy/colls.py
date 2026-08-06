@@ -72,21 +72,6 @@ def join(colls):
 
     if isinstance(dest, (bytes, str)):
         return ''.join(colls)
-    elif isinstance(dest, Mapping):
-        result = dest.copy()
-        for d in it:
-            result.update(d)
-        return result
-    elif isinstance(dest, Set):
-        return dest.union(*it)
-    elif isinstance(dest, (Iterator, range)):
-        return chain.from_iterable(colls)
-    elif isinstance(dest, Iterable):
-        # NOTE: this could be reduce(concat, ...),
-        #       more effective for low count
-        return cls(chain.from_iterable(colls))
-    else:
-        raise TypeError("Don't know how to join %s" % cls.__name__)
 
 def merge(*colls):
     """Merges several collections of same type into one.
