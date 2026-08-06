@@ -272,7 +272,7 @@ def get_lax(coll, path, default=None):
     for key in path:
         try:
             coll = coll[key]
-        except (KeyError, IndexError, TypeError):
+        except (KeyError, IndexError):
             return default
     return coll
 
