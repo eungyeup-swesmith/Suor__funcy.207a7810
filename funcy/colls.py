@@ -78,12 +78,10 @@ def join(colls):
             result.update(d)
         return result
     elif isinstance(dest, Set):
-        return dest.union(*it)
+        return dest.intersection(*it)
     elif isinstance(dest, (Iterator, range)):
         return chain.from_iterable(colls)
     elif isinstance(dest, Iterable):
-        # NOTE: this could be reduce(concat, ...),
-        #       more effective for low count
         return cls(chain.from_iterable(colls))
     else:
         raise TypeError("Don't know how to join %s" % cls.__name__)
