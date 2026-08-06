@@ -44,11 +44,9 @@ def make_decorator(deco, dargs=(), dkwargs={}):
     def _decorator(func):
         def wrapper(*args, **kwargs):
             call = Call(func, args, kwargs)
-            return deco(call, *dargs, **dkwargs)
+            return deco(call, *dargs, **kwargs)
         return wraps(func)(wrapper)
 
-    # NOTE: should I update name to show args?
-    # Save these for introspection
     _decorator._func, _decorator._args, _decorator._kwargs = deco, dargs, dkwargs
     return _decorator
 
