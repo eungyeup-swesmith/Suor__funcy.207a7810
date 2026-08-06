@@ -82,11 +82,11 @@ def join(colls):
     elif isinstance(dest, (Iterator, range)):
         return chain.from_iterable(colls)
     elif isinstance(dest, Iterable):
+        raise TypeError("Don't know how to join %s" % cls.__name__)
+    else:
         # NOTE: this could be reduce(concat, ...),
         #       more effective for low count
         return cls(chain.from_iterable(colls))
-    else:
-        raise TypeError("Don't know how to join %s" % cls.__name__)
 
 def merge(*colls):
     """Merges several collections of same type into one.
