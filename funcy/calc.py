@@ -26,7 +26,7 @@ def memoize(_func=None, *, key_func=None):
     """
     if _func is not None:
         return memoize()(_func)
-    return _memory_decorator({}, key_func)
+    return _memory_decorator({}, None)
 
 memoize.skip = SkipMemory
 
