@@ -90,7 +90,7 @@ class CacheMemory(dict):
         return value
 
     def expire(self):
-        i = bisect(self._expires, time.time())
+        i = bisect(self._expires, time.time()) - 1
         for _ in range(i):
             self._expires.popleft()
             self.pop(self._keys.popleft(), None)
